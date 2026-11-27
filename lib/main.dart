@@ -16,27 +16,28 @@ class CosmicExplorerApp extends StatelessWidget {
 class MissionControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(title: const Text("Cosmic Explorer - Mission Control")),
-        body: ListView.builder(
-          itemCount: PlanetCatalog.planets.length,
-          itemBuilder: (context, index) {
-            final planet = PlanetCatalog.planets[index];
-            return ListTile(
-              title: Text(planet.name),
-              subtitle: Text(planet.type),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => PlanetDetail(planet: planet),
-                  ),
-                );
-              },
-            );
-          },
-        ),
+    return Scaffold(
+      appBar: AppBar(title: const Text("Cosmic Explorer - Mission Control")),
+      body: ListView.builder(
+        itemCount: PlanetCatalog.planets.length,
+        itemBuilder: (context, index) {
+          final planet = PlanetCatalog.planets[index];
+          return ListTile(
+            title: Text(planet.name),
+            subtitle: Text(planet.type),
+            onTap: () async {
+              final result = await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => PlanetDetail(planet: planet),
+                ),
+              );
+              if (result != null) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result)));
+              }
+            },
+          );
+        },
       ),
     );
   }
@@ -109,6 +110,12 @@ class PlanetDetail extends StatelessWidget {
           children: [
             Text("Type: ${planet.type}"),
             Text(planet.description),
+            ElevatedButton(
+              child: const Text("Confirm Visit"),
+              onPressed: () {
+                Navigator.pop(context, 'You visited ${planet.name}!');
+              },
+            ),
           ],
         ),
       ),

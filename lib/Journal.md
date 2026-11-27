@@ -5,3 +5,8 @@ A navigation stack uses LIFO (last-in, first-out) so when you push to a stack in
 ### Why is ListView.builder preferred over putting a collection of widgets directly inside a basic ListView(children: [...]) or Column? Explain how data is physically transferred from PlanetCatalog to PlanetDetail.
 
 ListView.builder is preferred over putting a collection of widgets directly inside a basic ListView(children: [...]) or Column because the latter options load all of them at once and can cause lag if the RAM is overloaded while ListView.builder only loads what is on the current page. I use final planet = PlanetCatalog.planets[index]; so that when the planet catalog taps it gets the planet that matches the index of wherever it tapped.
+
+### Explain the flow of data in this “round-trip” navigation. How does MissionControl know when the user has returned from PlanetDetail, and how is the specific return value captured?
+
+so first, the earlier code is stil the same where the planet details are displayed based on the row you press but now MissionControl waits until PlanetDetail is popped using async and await and then the code after the await line runs.
+
