@@ -1,3 +1,7 @@
 ### How does the “navigation stack” metaphor describe what happens in memory when a user navigates to DockingBay and then taps “Return”?
 
 A navigation stack uses LIFO (last-in, first-out) so when you push to a stack in adds it on to the top of the stack and when you pop it take the last item you pushed onto the stack off of the stack. this is kind of like how a back button or a stack of pancakes would be like.
+
+### Why is ListView.builder preferred over putting a collection of widgets directly inside a basic ListView(children: [...]) or Column? Explain how data is physically transferred from PlanetCatalog to PlanetDetail.
+
+ListView.builder is preferred over putting a collection of widgets directly inside a basic ListView(children: [...]) or Column because the latter options load all of them at once and can cause lag if the RAM is overloaded while ListView.builder only loads what is on the current page. I use final planet = PlanetCatalog.planets[index]; so that when the planet catalog taps it gets the planet that matches the index of wherever it tapped.

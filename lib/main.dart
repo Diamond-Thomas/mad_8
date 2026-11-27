@@ -19,16 +19,23 @@ class MissionControl extends StatelessWidget {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(title: const Text("Cosmic Explorer - Mission Control")),
-        body: Center(
-          child: ElevatedButton(
-            child: Text("Enter Docking Bay"),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => DockingBay()),
-              );
-            },
-          ),
+        body: ListView.builder(
+          itemCount: PlanetCatalog.planets.length,
+          itemBuilder: (context, index) {
+            final planet = PlanetCatalog.planets[index];
+            return ListTile(
+              title: Text(planet.name),
+              subtitle: Text(planet.type),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PlanetDetail(planet: planet),
+                  ),
+                );
+              },
+            );
+          },
         ),
       ),
     );
@@ -46,6 +53,63 @@ class DockingBay extends StatelessWidget {
           onPressed: () {
             Navigator.pop(context);
           },
+        ),
+      ),
+    );
+  }
+}
+
+class PlanetCatalog {
+  static const List<Planet> planets = [
+    Planet(name: "Mars", description: "The Red Planet", type: "Terrestrial"),
+    Planet(
+      name: "Venus",
+      description: "Earth's scorching neighbor",
+      type: "Terrestrial",
+    ),
+    Planet(
+      name: "Jupiter",
+      description: "The largest planet",
+      type: "Gas giant",
+    ),
+    Planet(name: "Earth", description: "Our home planet", type: "Terrestrial"),
+    Planet(
+      name: "Neptune",
+      description: "A distant ice giant",
+      type: "Ice giant",
+    ),
+  ];
+}
+
+class Planet {
+  final String name;
+  final String description;
+  final String type;
+
+  const Planet({
+    required this.name,
+    required this.description,
+    required this.type,
+  });
+}
+
+class PlanetDetail extends StatelessWidget {
+  final Planet planet;
+
+  const PlanetDetail({required this.planet, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(planet.name)),
+      body: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("Type: ${planet.type}"),
+            Text(planet.description),
+          ],
         ),
       ),
     );
