@@ -10,3 +10,5 @@ ListView.builder is preferred over putting a collection of widgets directly insi
 
 so first, the earlier code is stil the same where the planet details are displayed based on the row you press but now MissionControl waits until PlanetDetail is popped using async and await and then the code after the await line runs.
 
+### Contrast imperative navigation (Navigator.push) with declarative routing (context.go and GoRouter). How does modeling routes as URLs (such as /planet/:id) make mobile applications more versatile (e.g., for deep linking or web deployment)?
+ .push stacks stacks and unstacks pages step by step while .go uses a url to go to a specific route and build the page attached to that route. One of the ways it url would be useful would be to keep track of the page your on. without multiple urls when you reload a browser it goes to the default home page. if you were to keep pushing and the url didn't change the browser would have no way to remember what page your on after reloading but with urls the page infomation is linked to the url so you would be able to use the url to get back to your exact page.

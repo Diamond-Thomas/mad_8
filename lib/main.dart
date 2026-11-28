@@ -1,4 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+final GoRouter Routes = GoRouter(
+  routes: [
+    GoRoute(path: '/', builder: (context, state) => MissionControl()),
+    GoRoute(path: '/docking-bay', builder: (context, state) => DockingBay()),
+    GoRoute(
+      path: '/planet/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        final planet = PlanetCatalog.planets[id];
+        return PlanetDetail(planet: planet);
+      },
+    ),
+  ],
+);
 
 void main() {
   runApp(const CosmicExplorerApp());
@@ -9,7 +25,7 @@ class CosmicExplorerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MissionControl());
+    return MaterialApp.router(routerConfig: Routes, title: 'Cosmic Explorer');
   }
 }
 
@@ -26,18 +42,32 @@ class MissionControl extends StatelessWidget {
             title: Text(planet.name),
             subtitle: Text(planet.type),
             onTap: () async {
-              final result = await Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PlanetDetail(planet: planet),
-                ),
+              final result = await context.push(
+                '/planet/$index',
               );
-              if (result != null) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result)));
+              if (context.mounted && result != null) {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(result.toString())));
               }
             },
           );
         },
+      ),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(child: Text('Mission Menu')),
+            ListTile(
+              title: const Text('Mission Control'),
+              onTap: () {Navigator.pop(context); context.go('/');},
+            ),
+            ListTile(
+              title: const Text('Docking Bay'),
+              onTap: () {Navigator.pop(context); context.go('/docking-bay');},
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -52,7 +82,7 @@ class DockingBay extends StatelessWidget {
         child: ElevatedButton(
           child: Text("Return to Control"),
           onPressed: () {
-            Navigator.pop(context);
+            context.go('/');
           },
         ),
       ),
