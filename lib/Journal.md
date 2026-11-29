@@ -12,3 +12,7 @@ so first, the earlier code is stil the same where the planet details are display
 
 ### Contrast imperative navigation (Navigator.push) with declarative routing (context.go and GoRouter). How does modeling routes as URLs (such as /planet/:id) make mobile applications more versatile (e.g., for deep linking or web deployment)?
  .push stacks stacks and unstacks pages step by step while .go uses a url to go to a specific route and build the page attached to that route. One of the ways it url would be useful would be to keep track of the page your on. without multiple urls when you reload a browser it goes to the default home page. if you were to keep pushing and the url didn't change the browser would have no way to remember what page your on after reloading but with urls the page infomation is linked to the url so you would be able to use the url to get back to your exact page.
+
+### What bugs or unexpected behaviors did you uncover during manual testing? If you consulted an AI tutor, what suggestions did it offer regarding your routing or async handling, and what did you decide to implement or reject?
+
+PROBLEMS - the only problem I have run into was that my url isn't updating when trying to go to a planet. It still works when manually inputing it but pressing the buttons do not work and I went through copilot to try and troubleshoot for phase 5 but so far the solutions they are giving aren't working.

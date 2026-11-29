@@ -57,7 +57,7 @@ class MissionControl extends StatelessWidget {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            const DrawerHeader(child: Text('Mission Menu')),
+            const DrawerHeader(child: Text("IEA Command Systems")),
             ListTile(
               title: const Text('Mission Control'),
               onTap: () {Navigator.pop(context); context.go('/');},
